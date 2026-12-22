@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "arvv.widget.resources",
+        "Name": "ARVV Resources Widget",
+        "Name[es]": "ARVV Widget Recursos",
+        "Description": "Usage rings, CPU graph, heaviest app and network",
+        "Description[es]": "Anillos de uso, gráfica de CPU, app más pesada y red",
+        "Icon": "utilities-system-monitor",
+        "Category": "System Information",
+        "License": "GPL-3.0-or-later",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
