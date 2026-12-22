@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 ARVV-source
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Computer resources. Pauses when a maximized window covers the desktop.
+// Computer resources. Pauses when a maximized or full screen window covers the desktop.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
@@ -20,7 +20,7 @@ PlasmoidItem {
 
     readonly property int readInterval: 2000  // ms between readings
     readonly property int points: 30       // readings in the graph: 30 x 2 s = 1 minute
-    readonly property bool live: ready && (KWindowSystem.showingDesktop || covering.count === 0)
+    readonly property bool live: ready && (KWindowSystem.showingDesktop || covering.covers === 0)
 
     // At startup the windows are not known yet: wait before reading
     property bool ready: false
@@ -33,15 +33,26 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.StandardBackground
     preferredRepresentation: fullRepresentation
 
-    // Maximized windows visible on this desktop
     TaskManager.VirtualDesktopInfo { id: desktops }
-    TaskManager.TasksModel {
-        id: covering
+    TaskManager.TasksModel { // visible windows on this desktop
+        id: visibleWindows
         groupMode: TaskManager.TasksModel.GroupDisabled
         filterMinimized: true
-        filterNotMaximized: true
         filterByVirtualDesktop: true
         virtualDesktop: desktops.currentDesktop
+    }
+    Instantiator { // the ones that cover the screen: maximized or full screen (videos, games)
+        id: covering
+        model: visibleWindows
+        delegate: QtObject {
+            required property var model
+            readonly property bool covers: model.IsMaximized === true || model.IsFullScreen === true
+        }
+        readonly property int covers: {
+            let n = 0;
+            for (let i = 0; i < count; i++) { const w = objectAt(i); if (w && w.covers) n++; }
+            return n;
+        }
     }
 
     component Reading: Sensors.Sensor { enabled: root.live && sensorId !== ""; updateRateLimit: root.readInterval }
@@ -49,7 +60,7 @@ PlasmoidItem {
     Reading { id: cpu; sensorId: "cpu/all/usage" }
     Reading { id: cpuT; sensorId: "cpu/all/averageTemperature" }
     Reading { id: ram; sensorId: "memory/physical/usedPercent" }
-    Reading { id: disk; sensorId: "disk/all/usedPercent" }
+    Reading { id: disk; sensorId: "disk/all/usedPercent"; updateRateLimit: 30000 } // changes slowly
     Reading { id: down; sensorId: "network/all/download" }
     Reading { id: up; sensorId: "network/all/upload" }
 
