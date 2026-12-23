@@ -1,4 +1,4 @@
-# ARVV Resources Widget
+# Terreverte Resources Widget
 
 CPU, RAM, GPU and disk usage in rings, a graph of the last minute, the app using the most RAM and the network speed, for the KDE Plasma 6 desktop. Click it to open System Monitor. It uses the system colors.
 

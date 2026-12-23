@@ -1,9 +1,9 @@
 {
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
-        "Id": "arvv.widget.resources",
-        "Name": "ARVV Resources Widget",
-        "Name[es]": "ARVV Widget Recursos",
+        "Id": "terreverte.widget.resources",
+        "Name": "Terreverte Resources Widget",
+        "Name[es]": "Terreverte Widget Recursos",
         "Description": "Usage rings, CPU graph, heaviest app and network",
         "Description[es]": "Anillos de uso, gráfica de CPU, app más pesada y red",
         "Icon": "utilities-system-monitor",
